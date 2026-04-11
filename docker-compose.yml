@@ -1,0 +1,58 @@
+version: "3.9"
+
+services:
+
+  db:
+    image: postgres:15-alpine
+    container_name: nordicmart_db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-nordicmart}
+      POSTGRES_USER: ${POSTGRES_USER:-nordicadmin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nordicpass}
+    volumes:
+      - nordicmart_postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+      - ./database/seed.sql:/docker-entrypoint-initdb.d/02_seed.sql
+    networks:
+      - nordicmart_net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-nordicadmin} -d ${POSTGRES_DB:-nordicmart}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: ../docker/Dockerfile.backend
+    container_name: nordicmart_api
+    environment:
+      PORT: 3000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-nordicadmin}:${POSTGRES_PASSWORD:-nordicpass}@db:5432/${POSTGRES_DB:-nordicmart}
+      NODE_ENV: production
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - nordicmart_net
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    container_name: nordicmart_frontend
+    ports:
+      - "0.0.0.0:${APP_PORT:-8080}:80"
+    depends_on:
+      - api
+    networks:
+      - nordicmart_net
+    restart: unless-stopped
+
+volumes:
+  nordicmart_postgres_data:
+
+networks:
+  nordicmart_net:
+    driver: bridge

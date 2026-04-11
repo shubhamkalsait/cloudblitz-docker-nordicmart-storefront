@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NordicMart — B2B Wholesale Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-login">
+
+  <!-- LOGIN PAGE -->
+  <div id="login-page" class="page active">
+    <div class="login-container">
+      <div class="login-header">
+        <div class="logo">🌿 NordicMart</div>
+        <p>B2B Wholesale Portal</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="retailer@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <div id="login-error" class="error-msg hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+      </form>
+      <p class="hint">Demo: <strong>erik@larssonmat.se</strong> / <strong>password</strong></p>
+    </div>
+  </div>
+
+  <!-- CATALOG PAGE -->
+  <div id="catalog-page" class="page hidden">
+    <header class="topbar">
+      <div class="brand">🌿 NordicMart</div>
+      <nav>
+        <button class="nav-btn active" data-page="catalog">Catalog</button>
+        <button class="nav-btn" data-page="orders">My Orders</button>
+        <button class="nav-btn" data-page="cart-view">Cart <span id="cart-count" class="badge">0</span></button>
+      </nav>
+      <div class="user-info">
+        <span id="user-name"></span>
+        <button id="logout-btn" class="btn btn-sm">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="toolbar">
+        <h1>Product Catalog</h1>
+        <div class="filters">
+          <input type="text" id="search-input" placeholder="Search products…" />
+          <select id="category-filter">
+            <option value="">All Categories</option>
+          </select>
+        </div>
+      </div>
+      <div id="product-grid" class="product-grid">
+        <div class="loading">Loading products…</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ORDERS PAGE -->
+  <div id="orders-page" class="page hidden">
+    <header class="topbar">
+      <div class="brand">🌿 NordicMart</div>
+      <nav>
+        <button class="nav-btn" data-page="catalog">Catalog</button>
+        <button class="nav-btn active" data-page="orders">My Orders</button>
+        <button class="nav-btn" data-page="cart-view">Cart <span id="cart-count-2" class="badge">0</span></button>
+      </nav>
+      <div class="user-info">
+        <span id="user-name-2"></span>
+        <button id="logout-btn-2" class="btn btn-sm">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1>My Orders</h1>
+      <div id="orders-list" class="orders-list">
+        <div class="loading">Loading orders…</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- CART / CHECKOUT PAGE -->
+  <div id="cart-page" class="page hidden">
+    <header class="topbar">
+      <div class="brand">🌿 NordicMart</div>
+      <nav>
+        <button class="nav-btn" data-page="catalog">Catalog</button>
+        <button class="nav-btn" data-page="orders">My Orders</button>
+        <button class="nav-btn active" data-page="cart-view">Cart <span id="cart-count-3" class="badge">0</span></button>
+      </nav>
+      <div class="user-info">
+        <span id="user-name-3"></span>
+        <button id="logout-btn-3" class="btn btn-sm">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <h1>Shopping Cart</h1>
+      <div id="cart-items"></div>
+      <div id="cart-summary" class="cart-summary hidden">
+        <div class="summary-row">
+          <span>Total</span>
+          <strong id="cart-total">SEK 0</strong>
+        </div>
+        <div class="form-group">
+          <label for="order-notes">Order Notes</label>
+          <textarea id="order-notes" rows="2" placeholder="Delivery instructions…"></textarea>
+        </div>
+        <button id="place-order-btn" class="btn btn-primary btn-block">Place Order</button>
+      </div>
+      <div id="cart-empty" class="empty-state">
+        <p>Your cart is empty.</p>
+        <button class="btn btn-primary" data-page="catalog">Browse Catalog</button>
+      </div>
+      <div id="order-success" class="success-box hidden">
+        <h2>✅ Order Placed!</h2>
+        <p id="order-success-msg"></p>
+        <button class="btn btn-primary" data-page="orders">View My Orders</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
