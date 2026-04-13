@@ -14,7 +14,7 @@ app.use(cors());
 app.use(morgan('combined'));
 app.use(express.json());
 
-app.get('/health', (req, res) => {
+app.get(['/health', '/api/health'], (req, res) => {
   res.json({ status: 'ok', service: 'nordicmart-api', timestamp: new Date().toISOString() });
 });
 

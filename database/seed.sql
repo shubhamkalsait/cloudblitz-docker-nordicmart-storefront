@@ -1,5 +1,5 @@
 -- NordicMart seed data
--- Password for all demo accounts is: nordic123
+-- Password for all demo accounts is: password
 
 INSERT INTO retailers (name, email, password_hash, store_name, city) VALUES
 ('Erik Larsson', 'erik@larssonmat.se', '$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Larssons Mataffär', 'Stockholm'),

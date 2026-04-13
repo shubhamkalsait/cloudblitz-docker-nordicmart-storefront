@@ -1,10 +1,10 @@
 # NordicMart — Troubleshooting
 
-## Port 80 already in use
+## Port 8080 already in use
 
-**Symptom**: `bind: address already in use` on `0.0.0.0:80`.
+**Symptom**: `bind: address already in use` on `0.0.0.0:8080`.
 
-**Fix**: Edit `docker-compose.yml` under `web.ports` to `8080:80` and open `http://localhost:8080`.
+**Fix**: Edit `APP_PORT` in `.env` (e.g. `APP_PORT=9090`) and restart with `docker compose up -d`.
 
 ## API returns 502 from nginx
 
@@ -25,7 +25,7 @@ docker compose exec api wget -qO- http://127.0.0.1:3000/health
 
 **Cause**: Volume removed with `docker compose down -v` or fresh volume.
 
-**Fix**: Re-run stack; `init.sql` runs only on first initialization of an empty data directory.
+**Fix**: Re-run stack; `database/schema.sql` and `database/seed.sql` run automatically on first initialisation of an empty data directory.
 
 ## Apple Silicon build slowness
 

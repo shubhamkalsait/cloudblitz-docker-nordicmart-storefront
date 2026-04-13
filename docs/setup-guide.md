@@ -37,8 +37,8 @@ docker compose up -d --build
 ## 4. Validate
 
 ```bash
-curl -s http://localhost/api/health | jq .
-curl -s http://localhost/api/products | jq '.[0]'
+curl -s http://localhost:8080/api/health | jq .
+curl -s http://localhost:8080/api/products | jq '.[0]'
 docker compose ps
 docker volume inspect nordicmart_postgres_data
 ```

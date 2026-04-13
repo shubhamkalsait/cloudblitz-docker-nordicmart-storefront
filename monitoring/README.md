@@ -7,6 +7,6 @@
 **Quick checks:**
 
 ```bash
-curl -s http://localhost/api/health | jq .
+curl -s http://localhost:8080/api/health | jq .
 docker stats --no-stream
 ```
